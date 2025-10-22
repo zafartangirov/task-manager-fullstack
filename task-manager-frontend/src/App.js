@@ -98,8 +98,7 @@ function App() {
     );
     setFilteredTasks(filtered);
   };
-
-  // 🧁 Toast function
+  
   const showToast = (message, variant) => {
     setToast({ show: true, message, variant });
     setTimeout(() => setToast({ show: false, message: "", variant: "" }), 3000);
@@ -113,7 +112,6 @@ function App() {
             <Card.Body>
               <h2 className="text-center mb-4 text-primary">📝 Task Manager</h2>
 
-              {/* 🔎 Search bar */}
               <InputGroup className="mb-3">
                 <Form.Control
                   type="text"
@@ -132,7 +130,6 @@ function App() {
                 </Button>
               </InputGroup>
 
-              {/* 🧾 Task form */}
               <Form onSubmit={handleSubmit}>
                 <Row>
                   <Col md={5}>
@@ -176,7 +173,6 @@ function App() {
 
               <hr className="my-4" />
 
-              {/* 📋 Task list */}
               {filteredTasks.length === 0 ? (
                 <p className="text-center text-muted">No tasks found</p>
               ) : (
@@ -218,8 +214,6 @@ function App() {
           </Card>
         </Col>
       </Row>
-
-      {/* 🍞 Toast Container */}
       <ToastContainer position="bottom-end" className="p-3">
         <Toast
           bg={toast.variant}
